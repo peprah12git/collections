@@ -1,14 +1,32 @@
 package com;
 
-import java.util.HashMap;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 
-public class CourseRegistration {
-LinkedHashMap<String, Course> course = new LinkedHashMap<>();
+public class CourseServices {
+LinkedHashMap<String, Course> courses = new LinkedHashMap<>();
 
-public  boolean courseRegistratio(Course course){
-    if (course.containskey(getCourserCode)){
-        returns false;
+public  boolean  addCourse(Course course){
+    if (courses.containsKey(course.getCourseCode())) {
+        return false;
     }
-}
+    courses.put(course.getCourseCode(), course);
+    return true;
+  }
+
+    // Get a course by course code
+    public Course getCourseByCode(String courseCode) {
+        // Directly get the course from the map
+        Course course = courses.get(courseCode);
+
+        if (course == null) {
+            System.out.println("Course not found for code: " + courseCode);
+        }
+
+        return course;
+    }
+    public Collection<Course> getAllCourses() {
+        return courses.values(); // returns a Collection of Course objects
+    }
+
 }

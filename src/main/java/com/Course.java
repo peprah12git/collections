@@ -1,15 +1,27 @@
 package com;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
-public class CourseManagement {
-    private int courseCode;
+public class Course {
+    private String courseCode;
     private String CourseName;
 
-    public CourseManagement(int courseCode, String courseName) {
+    public Course(String courseCode, String courseName) {
         this.courseCode = courseCode;
         CourseName = courseName;
     }
-    Map<String, CourseManagement> cour = new LinkedHashMap<>();
+
+    public String getCourseCode() {
+        return courseCode;
+    }
+
+    public void setCourseCode(String courseCode) {
+        this.courseCode = courseCode;
+    }
+
+    public String getCourseName() {
+        return CourseName;
+    }
+
+    public void setCourseName(String courseName) {
+        CourseName = courseName;
+    }
 }
